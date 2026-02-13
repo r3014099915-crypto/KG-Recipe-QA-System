@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>详情页 - 菜谱知识图谱问答</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="wrap">
+    <nav class="topbar">
+      <a class="btn ghost" href="/">返回首页</a>
+      {% if res.get("recipe_id") %}
+      <a class="btn" href="/recipe/{{ res["recipe_id"] }}/graph">查看图谱</a>
+      {% endif %}
+    </nav>
+
+    <section class="panel">
+      <div class="detail-head">
+        <div class="detail-text">
+          <p class="eyebrow">菜谱详情</p>
+          <h1 class="title">{{ res.get("title") or "未找到菜谱" }}</h1>
+          <p class="summary">{{ res.get("summary") }}</p>
+          {% if tags %}
+          <div class="tag-list">
+            {% for tag in tags %}
+            <span class="tag">{{ tag["label"] }}：{{ tag["value"] }}</span>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+        <div class="detail-image">
+          {% if image_url %}
+          <img src="{{ image_url }}" alt="{{ res.get("title") }}">
+          {% else %}
+          <div class="image-placeholder">暂无图片</div>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>食材</h2>
+      <div class="columns">
+        <div>
+          <h3>主料</h3>
+          {% if main_ingredients %}
+          <ul class="bullet-list">
+            {% for item in main_ingredients %}
+            <li>{{ item["name"] }} {{ item["amount"] }}{{ item["unit"] }}</li>
+            {% endfor %}
+          </ul>
+          {% else %}
+          <p class="muted">暂无主料信息</p>
+          {% endif %}
+        </div>
+        <div>
+          <h3>辅料</h3>
+          {% if aux_ingredients %}
+          <ul class="bullet-list">
+            {% for item in aux_ingredients %}
+            <li>{{ item["name"] }} {{ item["amount"] }}{{ item["unit"] }}</li>
+            {% endfor %}
+          </ul>
+          {% else %}
+          <p class="muted">暂无辅料信息</p>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>做法</h2>
+      {% if steps %}
+      <ol class="steps">
+        {% for step in steps %}
+        <li>
+          <span class="step-order">{{ step["order"] }}</span>
+          <span class="step-text">{{ step["content"] }}</span>
+        </li>
+        {% endfor %}
+      </ol>
+      {% else %}
+      <p class="muted">暂无步骤信息</p>
+      {% endif %}
+    </section>
+
+    <section class="panel">
+      <h2>小贴士</h2>
+      {% if tips %}
+      <p>{{ tips }}</p>
+      {% else %}
+      <p class="muted">暂无小贴士，欢迎补充。</p>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>

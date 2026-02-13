@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>结果页 - 菜谱知识图谱问答</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="wrap">
+    <nav class="topbar">
+      <a class="btn ghost" href="/">返回首页</a>
+      <form class="inline-search" action="/result" method="get">
+        <input type="text" name="q" placeholder="换个问题再问一次" required>
+        <button class="btn" type="submit">查询</button>
+      </form>
+    </nav>
+
+    <section class="panel">
+      <p class="eyebrow">你的问题</p>
+      <h1 class="title">{{ q }}</h1>
+      <p class="summary">{{ res["summary"] }}</p>
+
+      {% if res["view"] == "list" %}
+        {% set items = res["data"] or [] %}
+        {% if items %}
+        <div class="card-grid">
+          {% for item in items %}
+          <article class="card" style="--delay: {{ loop.index0 * 0.06 }}s;">
+            <h3>{{ item.get("name") or item.get("id") }}</h3>
+            {% if item.get("efficacies") %}
+            <p class="muted">功效：{{ item["efficacies"] | join(" / ") }}</p>
+            {% endif %}
+            {% if item.get("coverage") is not none %}
+            <p class="muted">匹配度：{{ (item["coverage"] * 100) | round(0) }}%</p>
+            {% endif %}
+            <div class="actions">
+              {% for act in item.get("actions", []) %}
+              <a class="btn" href="{{ act["target"] }}">{{ act["label"] }}</a>
+              {% endfor %}
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+        {% else %}
+        <p class="muted">没有找到匹配的菜谱，建议减少筛选条件再试。</p>
+        {% endif %}
+      {% else %}
+        <div class="actions">
+          {% for act in res.get("actions", []) %}
+          <a class="btn" href="{{ act["target"] }}">{{ act["label"] }}</a>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>

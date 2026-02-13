@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>菜谱知识图谱问答</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <p class="eyebrow">知识图谱驱动</p>
+      <h1>菜谱智能问答</h1>
+      <p class="lead">输入自然语言问题，系统会返回菜系、口味、耗时与制作要点，并提供详情与图谱入口。</p>
+    </header>
+
+    <section class="panel">
+      <form class="input-row" action="/result" method="get">
+        <input type="text" name="q" placeholder="例如：适合冬天的川菜有哪些？" autocomplete="off" required>
+        <button class="btn" type="submit">发送</button>
+      </form>
+      {% if error %}
+      <p class="error">{{ error }}</p>
+      {% endif %}
+      <div class="examples">
+        <span class="chip">鱼香肉丝怎么做？</span>
+        <span class="chip">低难度的粤菜推荐</span>
+        <span class="chip">含有鸡蛋的家常菜</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

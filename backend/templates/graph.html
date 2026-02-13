@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>图谱页 - 菜谱知识图谱问答</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="wrap">
+    <nav class="topbar">
+      <a class="btn ghost" href="/">返回首页</a>
+      <a class="btn" href="/recipe/{{ recipe_key }}/detail">查看详情</a>
+    </nav>
+
+    <section class="panel">
+      <p class="eyebrow">知识图谱</p>
+      <h1 class="title">{{ recipe_key }}</h1>
+      <p class="summary">来自 Neo4j 的子图，使用 PyVis 渲染。可调整深度与节点数量。</p>
+
+      <form class="inline-search" method="get">
+        <label class="field">
+          深度
+          <input type="number" name="depth" min="1" max="5" value="{{ depth }}">
+        </label>
+        <label class="field">
+          上限
+          <input type="number" name="limit" min="10" max="500" value="{{ limit }}">
+        </label>
+        <button class="btn" type="submit">刷新图谱</button>
+      </form>
+
+      <div class="iframe-wrap">
+        <iframe
+          title="Recipe Graph"
+          src="{{ url_for('api_recipe_graph', recipe_key=recipe_key, depth=depth, limit=limit) }}"
+          loading="lazy"
+        ></iframe>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
